@@ -8,6 +8,6 @@ public class AstTranslationModule : IModule
 {
     public void Register(IServiceCollection services, IConfiguration configuration, IHostEnvironment environment)
     {
-        services.AddScoped<IAstTranslatorFactory, LanguageAstTranslatorFactory>();
+        services.AddScoped<IAstTranslatorFactory<string>, LanguageAstTranslatorFactory>();
     }
 }

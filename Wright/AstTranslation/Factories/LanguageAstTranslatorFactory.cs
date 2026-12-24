@@ -6,16 +6,15 @@ namespace Wright.AstTranslation.Services;
 
 public class LanguageAstTranslatorFactory : IAstTranslatorFactory<string>
 {
+    private readonly Dictionary<string, IAstTranslator> _translators = [];
     public IAstTranslator Create(string language)
     {
-        switch (language.ToLower())
+        IAstTranslator translator;
+        if (_translators.TryGetValue(language, out translator))
         {
-            case "c":
-                return new CTranslator();
-            case "cpp":
-                // return new CppTranslator();
-            default:
-                throw new NotSupportedException($"Language '{language}' is not supported.");
+            return translator;
         }
+
+        throw new KeyNotFoundException("Language is not supported");
     }
 }

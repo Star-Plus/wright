@@ -1,11 +1,10 @@
-using Wright.AstTranslation.Interfaces;
-using Wright.Shared.Enums;
+using Wright.AstTranslation.Grammer;
 
 namespace Wright.AstTranslation.Translators.Cpp;
 
 public class CppTranslator : DynamicAstTranslator
 {
-    public CppTranslator(IAstTranslatorFactory<IdentifierType> translationFactory) : base(translationFactory)
+    public CppTranslator(CppNodeTranslatorFactory factory, CppGrammerNormalizer normalizer) : base(factory, normalizer)
     {
     }
 }
