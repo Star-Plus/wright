@@ -9,12 +9,36 @@ public class CppClassNodeTranslator : IAstTranslator
 {
     public Entity Translate(Node node)
     {
-        using var queryName = new Query(new Language("CPP"), "(class_specifier name: (type_identifier) @class_name)");
+        Language language = new("CPP");
+        using var queryName = new Query(language, "(class_specifier name: (type_identifier) @class_name)");
         var nameResult = queryName.Execute(node).Captures.First();
 
-        ClassEntity entity = new ClassEntity
+        using var queryFields = new Query(language, """
+            (field_declaration) @field
+        """);
+
+        var captures = queryFields.Execute(node).Captures;
+
+        List<AttributeField> attributeFields = [];
+
+        foreach (var capture in captures)
+        {
+            Node fieldNode = capture.Node;
+
+            Node? typeNode = fieldNode.GetChildForField("type");
+            Node? decleratorNode = fieldNode.GetChildForField("declarator");
+
+            attributeFields.Add(new AttributeField
+            {
+                Name = decleratorNode?.Text ?? "Unknown",
+                Type = typeNode?.Text ?? "Unknown"
+            });
+        }
+
+        ClassEntity entity = new()
         {
             Name = nameResult.Node.Text ?? "An error happened while parsing",
+            Attributes = attributeFields
         };
 
         return entity;
